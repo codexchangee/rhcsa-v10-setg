@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>RHCSA Test Paper</title>
+
+<script>
+(function () {
+  const DURATION_SECONDS = 90 * 60;
+  const STORAGE_KEY = "examEndTime_90m_v2";
+
+  function startTimer(durationSeconds, display) {
+    let endTime = parseInt(localStorage.getItem(STORAGE_KEY) || "0", 10);
+    const now = Date.now();
+
+    if (
+      !endTime ||
+      endTime <= now ||
+      endTime - now > durationSeconds * 1000 + 5000
+    ) {
+      endTime = now + durationSeconds * 1000;
+      localStorage.setItem(STORAGE_KEY, String(endTime));
+    }
+
+    function updateTimer() {
+      const remainingMs = Math.max(0, endTime - Date.now());
+      const remaining = Math.floor(remainingMs / 1000);
+
+      const hours = Math.floor(remaining / 3600);
+      const minutes = Math.floor((remaining % 3600) / 60);
+
+      display.textContent =
+        hours + ":" + (minutes < 10 ? "0" : "") + minutes;
+
+      if (remaining <= 15 * 60) {
+        display.classList.add("red");
+      } else {
+        display.classList.remove("red");
+      }
+
+      if (remaining > 0) {
+        setTimeout(updateTimer, 1000);
+      } else {
+        display.textContent = "0:00";
+      }
+    }
+
+    updateTimer();
+  }
+
+  window.onload = function () {
+    const display = document.querySelector("#countdown");
+    if (display) {
+      startTimer(DURATION_SECONDS, display);
+    }
+  };
+})();
+</script>
+
+<style>
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: white;
+}
+
+/* Top Header */
+.top-header {
+  background-color: #000;
+  color: white;
+  padding: 18px 25px;
+  font-size: 28px;
+  font-weight: bold;
+  text-align: Right;
+  border-bottom: 5px solid #222;
+}
+
+/* Main Layout */
+.main-container {
+  display: flex;
+  height: calc(100vh - 80px);
+}
+
+/* Sidebar */
+.sidebar {
+  width: 220px;
+  background-color: #2d2d2d;
+  color: white;
+  border-right: 2px solid #444;
+  padding: 25px 15px;
+}
+
+/* Exam Title */
+.exam-title {
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+/* Timer */
+.timer {
+  text-align: center;
+  font-size: 20px;
+  font-weight: bold;
+  margin-top: 30px;
+}
+
+.timer.red {
+  color: red;
+}
+
+/* Language Selector */
+.language-selector {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.language-selector select {
+  width: 190px;
+  padding: 10px 15px;
+  border-radius: 30px;
+  border: 2px solid #777;
+  background-color: #4a4a4a;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  outline: none;
+}
+
+.language-selector select:hover {
+  background-color: #5a5a5a;
+}
+
+/* Main Content */
+.content {
+  flex: 1;
+  padding: 25px;
+  overflow-y: auto;
+}
+
+/* Headings */
+h3 {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+/* Question Section */
+.task-list {
+  margin-bottom: 35px;
+}
+
+/* Task Row */
+.task {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 10px;
+  border-bottom: 1px solid #d0d0d0;
+}
+
+/* Question Links */
+.task a {
+  color: #0044cc;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.task a:hover {
+  text-decoration: underline;
+}
+
+/* Radio Group */
+.status-options {
+  display: flex;
+  gap: 25px;
+}
+
+/* Labels */
+.status-options label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* Radio Buttons */
+input[type="radio"] {
+  cursor: pointer;
+  transform: scale(1.1);
+}
+
+.section-title {
+  font-weight: bold;
+  margin-bottom: 12px;
+  margin-top: 25px;
+}
+
+input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+
+  width: 18px;
+  height: 18px;
+
+  border: 1px solid #0066cc;
+  border-radius: 50%;
+
+  background-color: white;
+  cursor: pointer;
+
+  position: relative;
+}
+
+/* Blue inner circle when selected */
+input[type="radio"]:checked::before {
+  content: "";
+
+  position: absolute;
+  top: 4px;
+  left: 4px;
+
+  width: 8px;
+  height: 8px;
+
+  background-color: #0066cc;
+  border-radius: 50%;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Header -->
+<div class="top-header">
+  RHCSA Test Paper
+</div>
+
+<div class="main-container">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+
+    <div class="exam-title">
+      Test Exam
+    </div>
+
+    <div class="timer">
+      Time Remaining<br>
+      <span id="countdown">1:30</span>
+    </div>
+
+    <div class="language-selector">
+      <select>
+        <option selected>Select Language</option>
+        <option>English</option>
+        <option>Spanish</option>
+        <option>French</option>
+	<option>German</option>
+        <option>Japanese</option>
+      </select>
+    </div>
+
+  </div>
+
+  <!-- Content -->
+  <div class="content">
+
+    <h3>Configuration Information</h3>
+
+    <div class="task">
+
+      <a href="config.html">
+        Important configuration information
+      </a>
+
+      <div class="status-options">
+
+        <label>
+          <input type="radio" name="configtask">
+          Revisit
+        </label>
+
+        <label>
+          <input type="radio" name="configtask">
+          Done
+        </label>
+
+      </div>
+
+    </div>
+
+    <!-- NODE 1 -->
+
+    <div class="task-list">
+
+      <div class="section-title">
+        Perform the following tasks on node1.domain.example.com.
+      </div>
+
+      <div class="task">
+        <a href="question2.html">Configure your system 02</a>
+
+        <div class="status-options">
+          <label><input type="radio" name="task2"> Revisit</label>
+          <label><input type="radio" name="task2"> Done</label>
+        </div>
+      </div>
+
+      <div class="task">
+        <a href="question3.html">Configure your system 03</a>
+
+        <div class="status-options">
+          <label><input type="radio" name="task3"> Revisit</label>
+          <label><input type="radio" name="task3"> Done</label>
+        </div>
+      </div>
+
+      <div class="task">
+        <a href="question4.html">Configure your system 04</a>
+
+        <div class="status-options">
+          <label><input type="radio" name="task4"> Revisit</label>
+          <label><input type="radio" name="task4"> Done</label>
+        </div>
+      </div>
+
+      <div class="task">
+        <a href="question5.html">Configure your system 05</a>
+
+        <div class="status-options">
+          <label><input type="radio" name="task5"> Revisit</label>
+          <label><input type="radio" name="task5"> Done</label>
+        </div>
+      </div>
+
+
+      <div class="task">
+        <a href="question6.html">Configure your system 06</a>
+
+        <div class="status-options">
+          <label><input type="radio" name="task6"> Revisit</label>
+          <label><input type="radio" name="task6"> Done</label>
+        </div>
+      </div>
+
+      <div class="task">
+        <a href="question7.html">Configure your system 07</a>
+
+        <div class="status-options">
+          <label><input type="radio" name="task7"> Revisit</label>
+          <label><input type="radio" name="task7"> Done</label>
+        </div>
+      </div>
+
+      <div class="task">
+        <a href="question8.html">Configure your system 08</a>
+
+        <div class="status-options">
+          <label><input type="radio" name="task8"> Revisit</label>
+          <label><input type="radio" name="task8"> Done</label>
+        </div>
+      </div>
+
+      <div class="task">
+        <a href="question9.html">Configure your system 09</a>
+
+        <div class="status-options">
+          <label><input type="radio" name="task9"> Revisit</label>
+          <label><input type="radio" name="task9"> Done</label>
+	</div>
+      </div>
+
+	<div class="task">
+        <a href="question10.html">Configure your system 10</a>
+
+        <div class="status-options">
+          <label><input type="radio" name="task10"> Revisit</label>
+          <label><input type="radio" name="task10"> Done</label>
+        </div>
+      </div>
+
+      <div class="task">
+        <a href="question11.html">Configure your system 11</a>
+
+        <div class="status-options">
+          <label><input type="radio" name="task11"> Revisit</label>
+          <label><input type="radio" name="task11"> Done</label>
+        </div>
+      </div>
+
+      <div class="task">
+        <a href="question12.html">Configure your system 12</a>
+
+        <div class="status-options">
+          <label><input type="radio" name="task12"> Revisit</label>
+          <label><input type="radio" name="task12"> Done</label>
+        </div>
+      </div>
+
+      <div class="task">
+        <a href="question13.html">Configure your system 13</a>
+
+        <div class="status-options">
+          <label><input type="radio" name="task13"> Revisit</label>
+          <label><input type="radio" name="task13"> Done</label>
+        </div>
+      </div>
+
+      <div class="task">
+        <a href="question14.html">Configure your system 14</a>
+
+        <div class="status-options">
+          <label><input type="radio" name="task14"> Revisit</label>
+          <label><input type="radio" name="task14"> Done</label>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- NODE 2 -->
+
+    <div class="task-list">
+
+      <div class="section-title">
+        Perform the following tasks on node2.domain.example.com.
+      </div>
+
+      <div class="task">
+        <a href="question15.html">Configure your system 15</a>
+
+        <div class="status-options">
+          <label><input type="radio" name="task15"> Revisit</label>
+          <label><input type="radio" name="task15"> Done</label>
+        </div>
+      </div>
+
+      <div class="task">
+        <a href="question16.html">Configure your system 16</a>
+
+        <div class="status-options">
+          <label><input type="radio" name="task16"> Revisit</label>
+          <label><input type="radio" name="task16"> Done</label>
+        </div>
+      </div>
+
+      <div class="task">
+        <a href="question17.html">Configure your system 17</a>
+
+        <div class="status-options">
+          <label><input type="radio" name="task17"> Revisit</label>
+          <label><input type="radio" name="task17"> Done</label>
+        </div>
+      </div>
+
+      <div class="task">
+        <a href="question18.html">Configure your system 18</a>
+
+        <div class="status-options">
+          <label><input type="radio" name="task18"> Revisit</label>
+          <label><input type="radio" name="task18"> Done</label>
+        </div>
+      </div>
+
+      <div class="task">
+        <a href="question19.html">Configure your system 19</a>
+
+        <div class="status-options">
+          <label><input type="radio" name="task19"> Revisit</label>
+          <label><input type="radio" name="task19"> Done</label>
+        </div>
+      </div>
+
+	<div class="task">
+        <a href="question20.html">Configure your system 20</a>
+
+        <div class="status-options">
+          <label><input type="radio" name="task20"> Revisit</label>
+          <label><input type="radio" name="task20"> Done</label>
+        </div>
+      </div>
+
+	<div class="task">
+        <a href="question21.html">Configure your system 21</a>
+
+        <div class="status-options">
+          <label><input type="radio" name="task21"> Revisit</label>
+          <label><input type="radio" name="task21"> Done</label>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>
